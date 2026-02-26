@@ -50,7 +50,7 @@ def predict_sentiment(review_text):
         
         # Use 0.5 threshold for classification
         # Scores near 0 = more negative, scores near 1 = more positive
-    sentiment = 'Positive' if score > 0.3 else 'Negative'
+    sentiment = 'Positive' if score > 0.5 else 'Negative'
     return sentiment, score
 
 import streamlit as st
@@ -73,4 +73,5 @@ if st.button('predict sentiment'):
     st.write(f"Prediction score:{prediction[0][0]:.4f}")
 
 else:
+
     st.write("Please enter a review and click the button to predict sentiment.")
